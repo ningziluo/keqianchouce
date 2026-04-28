@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, maximum-scale=2.0">
+    <title>课前小热身 · 平均数前测</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #e0f2e9 0%, #c8e6c9 100%);
+            font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            margin: 0;
+        }
+
+        .warmup-card {
+            width: 100%;
+            max-width: 650px;
+            background: #ffffff;
+            border-radius: 44px;
+            box-shadow: 0 30px 50px -20px rgba(27, 94, 32, 0.25), 0 0 0 1px rgba(46, 125, 50, 0.15);
+            padding: 32px 28px 30px;
+            transition: all 0.2s ease;
+        }
+
+        .header-part {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .icon-leaf {
+            font-size: 2.4rem;
+            background: #e8f5e9;
+            width: 55px;
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 30px;
+            box-shadow: 0 6px 12px rgba(46,125,50,0.2);
+        }
+
+        .title-text h2 {
+            font-size: 1.9rem;
+            font-weight: 750;
+            color: #1e4a2c;
+            letter-spacing: 1px;
+            line-height: 1.2;
+        }
+
+        .title-text p {
+            color: #4a6b4f;
+            font-weight: 500;
+            font-size: 0.95rem;
+            margin-top: 4px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .quiz-area {
+            background: #f9fdf7;
+            border-radius: 28px;
+            padding: 18px 16px 12px;
+            margin: 10px 0 20px;
+            border: 1px solid rgba(129, 199, 132, 0.4);
+            box-shadow: inset 0 2px 6px rgba(0,0,0,0.02);
+        }
+
+        .question-item {
+            background: white;
+            border-radius: 22px;
+            padding: 18px 18px 14px;
+            margin-bottom: 18px;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.03);
+            border: 1px solid #e0f0e0;
+            transition: 0.2s;
+        }
+
+        .q-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .q-num {
+            background: #2e7d32;
+            color: white;
+            font-weight: 700;
+            font-size: 0.9rem;
+            min-width: 27px;
+            height: 27px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(145deg, #388e3c, #1e5e25);
+        }
+
+        .q-text {
+            font-weight: 650;
+            font-size: 1.02rem;
+            color: #1e3b2c;
+            line-height: 1.4;
+            flex: 1;
+        }
+
+        .options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #f1f8f1;
+            padding: 10px 16px;
+            border-radius: 18px;
+            cursor: pointer;
+            transition: all 0.15s;
+            border: 2px solid transparent;
+            font-weight: 500;
+            color: #1e3b2c;
+            position: relative;
+        }
+
+        .option-label:hover {
+            background: #e4f3e4;
+            border-color: #81c784;
+        }
+
+        .option-label input[type="radio"] {
+            appearance: none;
+            width: 19px;
+            height: 19px;
+            border: 2px solid #a5b8a2;
+            border-radius: 50%;
+            margin: 0;
+            cursor: pointer;
+            position: relative;
+            background: white;
+            transition: 0.2s;
+        }
+
+        .option-label input[type="radio"]:checked {
+            border-color: #2e7d32;
+            background: #2e7d32;
+            box-shadow: inset 0 0 0 4px white;
+        }
+
+        .option-label.correct-mark {
+            background: #e8f5e9;
+            border-color: #4caf50;
+        }
+
+        .option-label.wrong-mark {
+            background: #ffebee;
+            border-color: #ef5350;
+        }
+
+        .option-label.disabled-opt {
+            pointer-events: none;
+            opacity: 0.85;
+        }
+
+        .feedback-icon-small {
+            margin-left: auto;
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+
+        .action-row {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 22px 0 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            border: none;
+            padding: 14px 30px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.05rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: white;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.06);
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #358539, #1e5e25);
+            color: white;
+            box-shadow: 0 10px 20px -8px rgba(30, 90, 30, 0.5);
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #3d9648, #256b2c);
+            transform: translateY(-2px);
+            box-shadow: 0 14px 24px -10px #1f4f24;
+        }
+
+        .btn-outline {
+            border: 2px solid #4caf50;
+            color: #2e7d32;
+            background: #f9fff9;
+        }
+
+        .btn-outline:hover {
+            background: #e8f5e9;
+            border-color: #2e7d32;
+        }
+
+        .btn:active {
+            transform: translateY(1px);
+        }
+
+        .result-box {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 20px 18px;
+            margin-top: 15px;
+            border: 2px solid #c8e6c9;
+            text-align: center;
+            display: none;
+            animation: softFade 0.3s ease;
+            box-shadow: 0 8px 18px rgba(0,80,0,0.08);
+        }
+
+        @keyframes softFade {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .accuracy-large {
+            font-size: 2.6rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #1b5e20, #388e3c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .message-text {
+            font-size: 1rem;
+            font-weight: 500;
+            color: #2e4a2e;
+            margin: 12px 0;
+        }
+
+        .emoji-decor {
+            font-size: 1.3rem;
+        }
+
+        hr {
+            border: 0.5px solid #d0e6d0;
+            margin: 20px 0 10px;
+        }
+
+        .small-note {
+            font-size: 0.85rem;
+            color: #536b53;
+            text-align: center;
+            margin-top: 8px;
+        }
+
+        @media (max-width: 480px) {
+            .warmup-card {
+                padding: 22px 16px 24px;
+            }
+            .title-text h2 {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="warmup-card">
+        <div class="header-part">
+            <div class="icon-leaf">🌱</div>
+            <div class="title-text">
+                <h2>课前小热身</h2>
+                <p>✨ 唤醒已有知识，准备探索平均数</p>
+            </div>
+        </div>
+
+        <div class="quiz-area" id="quizArea">
+            <!-- 题目动态渲染，但题目固定用于课前抽测 -->
+        </div>
+
+        <div class="action-row">
+            <button class="btn btn-outline" id="resetBtn">
+                🔄 重新作答
+            </button>
+            <button class="btn btn-primary" id="submitCheckBtn">
+                ✅ 提交小测
+            </button>
+        </div>
+
+        <div class="result-box" id="resultBox">
+            <div class="emoji-decor">📋</div>
+            <div style="margin: 8px 0;">
+                <span class="accuracy-large" id="scoreDisplay">0%</span>
+            </div>
+            <div id="resultMessage" class="message-text"></div>
+            <div style="font-size:0.9rem; color:#3b5e3b;" id="detailText"></div>
+        </div>
+        <div class="small-note">
+            💬 基于你的作答情况，老师将调整今天的教学节奏
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // ---------- 课前抽测题目 (固定3题) ----------
+            const warmupQuestions = [
+                {
+                    id: 1,
+                    question: '把12个苹果平均分给3个小朋友，每人分到几个？',
+                    options: ['A. 3个', 'B. 4个', 'C. 6个', 'D. 12个'],
+                    correct: 1, // 索引0开始，B选项
+                    explanation: '12÷3=4（个），考察平均分。'
+                },
+                {
+                    id: 2,
+                    question: '小明身高142厘米，小红身高138厘米，小刚身高140厘米。三人中谁最高？',
+                    options: ['A. 小明', 'B. 小红', 'C. 小刚'],
+                    correct: 0, // A. 小明
+                    explanation: '142 > 140 > 138，小明最高。'
+                },
+                {
+                    id: 3,
+                    question: '一个小组5人收集的空水瓶数量分别是：3、5、4、6、2个。用什么数可以代表这个小组的整体水平？',
+                    options: ['A. 最多的6个', 'B. 最少的2个', 'C. 需要找一个代表值'],
+                    correct: 2, // C. 需要找一个代表值
+                    explanation: '最多的或最少的都不能代表整体，需要一个像平均数这样的代表值。'
+                }
+            ];
+
+            // 状态
+            let isSubmitted = false;
+            const quizContainer = document.getElementById('quizArea');
+            const submitBtn = document.getElementById('submitCheckBtn');
+            const resetBtn = document.getElementById('resetBtn');
+            const resultBox = document.getElementById('resultBox');
+            const scoreDisplay = document.getElementById('scoreDisplay');
+            const resultMessage = document.getElementById('resultMessage');
+            const detailText = document.getElementById('detailText');
+
+            // 渲染题目
+            function renderQuestions() {
+                quizContainer.innerHTML = '';
+                warmupQuestions.forEach((q, idx) => {
+                    const qDiv = document.createElement('div');
+                    qDiv.className = 'question-item';
+                    qDiv.dataset.qIndex = idx;
+
+                    qDiv.innerHTML = `
+                        <div class="q-header">
+                            <span class="q-num">${idx + 1}</span>
+                            <span class="q-text">${q.question}</span>
+                        </div>
+                        <div class="options-grid" id="optionsGroup-${idx}">
+                            ${q.options.map((opt, optIdx) => `
+                                <label class="option-label" data-opt="${optIdx}">
+                                    <input type="radio" name="preQ${idx}" value="${optIdx}">
+                                    ${opt}
+                                </label>
+                            `).join('')}
+                        </div>
+                    `;
+                    quizContainer.appendChild(qDiv);
+
+                    // 绑定选项点击事件（视觉反馈）
+                    const optionsGroup = document.getElementById(`optionsGroup-${idx}`);
+                    if (optionsGroup) {
+                        optionsGroup.querySelectorAll('.option-label').forEach(label => {
+                            label.addEventListener('click', function(e) {
+                                if (isSubmitted) return;
+                                const radio = this.querySelector('input[type="radio"]');
+                                if (radio) {
+                                    radio.checked = true;
+                                    // 清除同组其他高亮
+                                    optionsGroup.querySelectorAll('.option-label').forEach(l => {
+                                        l.style.background = '#f1f8f1';
+                                        l.style.borderColor = 'transparent';
+                                    });
+                                    this.style.background = '#e0f2e0';
+                                    this.style.borderColor = '#66bb6a';
+                                }
+                            });
+                        });
+                    }
+                });
+            }
+
+            // 重置所有状态（重新作答）
+            function resetQuiz() {
+                isSubmitted = false;
+                // 清除选项样式和选中状态
+                document.querySelectorAll('.option-label').forEach(label => {
+                    label.style.background = '#f1f8f1';
+                    label.style.borderColor = 'transparent';
+                    label.classList.remove('correct-mark', 'wrong-mark', 'disabled-opt');
+                    // 移除可能遗留的图标
+                    const icon = label.querySelector('.feedback-icon-small');
+                    if (icon) icon.remove();
+                });
+                // 清除所有radio选中
+                document.querySelectorAll('input[type="radio"]').forEach(radio => {
+                    radio.checked = false;
+                    radio.disabled = false;
+                });
+                // 隐藏结果区域
+                resultBox.style.display = 'none';
+                submitBtn.innerHTML = '✅ 提交小测';
+                submitBtn.style.display = 'flex';
+                // 确保提交按钮可用
+                submitBtn.disabled = false;
+            }
+
+            // 收集答案
+            function collectAnswers() {
+                const answers = [];
+                let allAnswered = true;
+                warmupQuestions.forEach((_, idx) => {
+                    const selected = document.querySelector(`input[name="preQ${idx}"]:checked`);
+                    if (selected) {
+                        answers.push(parseInt(selected.value));
+                    } else {
+                        answers.push(null);
+                        allAnswered = false;
+                    }
+                });
+                return { answers, allAnswered };
+            }
+
+            // 显示结果并高亮
+            function showResults(answers) {
+                let correctCount = 0;
+                warmupQuestions.forEach((q, idx) => {
+                    const optionsGroup = document.getElementById(`optionsGroup-${idx}`);
+                    const labels = optionsGroup.querySelectorAll('.option-label');
+                    const userAnswer = answers[idx];
+                    const correctAnswer = q.correct;
+
+                    labels.forEach((label, optIdx) => {
+                        label.classList.add('disabled-opt');
+                        const radio = label.querySelector('input[type="radio"]');
+                        if (radio) radio.disabled = true;
+
+                        // 移除旧图标
+                        const oldIcon = label.querySelector('.feedback-icon-small');
+                        if (oldIcon) oldIcon.remove();
+
+                        // 正确答案标记
+                        if (optIdx === correctAnswer) {
+                            label.classList.add('correct-mark');
+                            const icon = document.createElement('span');
+                            icon.className = 'feedback-icon-small';
+                            icon.innerHTML = '✓';
+                            icon.style.color = '#2e7d32';
+                            label.appendChild(icon);
+                        }
+                        // 用户选错则标记错误选项
+                        if (userAnswer !== null && optIdx === userAnswer && userAnswer !== correctAnswer) {
+                            label.classList.add('wrong-mark');
+                            const icon = document.createElement('span');
+                            icon.className = 'feedback-icon-small';
+                            icon.innerHTML = '✗';
+                            icon.style.color = '#c62828';
+                            label.appendChild(icon);
+                        }
+                    });
+
+                    if (userAnswer === correctAnswer) {
+                        correctCount++;
+                    }
+                });
+
+                const total = warmupQuestions.length;
+                const percent = Math.round((correctCount / total) * 100);
+                scoreDisplay.textContent = percent + '%';
+
+                // 根据正确率给出个性化反馈
+                let message = '';
+                let detail = '';
+                if (percent === 100) {
+                    message = '🌟 太棒了！你对平均分和比较大小掌握得很好。';
+                    detail = '你已经准备好探索“平均数”这个新朋友啦！';
+                } else if (percent >= 60) {
+                    message = '🍃 还不错！有一点小迷糊，但基础挺扎实。';
+                    detail = '今天课上老师会帮你把“代表值”的概念弄得更清楚。';
+                } else {
+                    message = '🌱 别着急，咱们慢慢来。';
+                    detail = '今天我们会从“移多补少”开始，一起认识平均数。';
+                }
+
+                resultMessage.textContent = message;
+                detailText.textContent = `正确 ${correctCount}/${total} 题 · ${detail}`;
+                resultBox.style.display = 'block';
+            }
+
+            // 提交按钮事件
+            submitBtn.addEventListener('click', function() {
+                if (isSubmitted) {
+                    // 如果已经提交，点击可重置（按钮文字已改）
+                    resetQuiz();
+                    return;
+                }
+
+                const { answers, allAnswered } = collectAnswers();
+                if (!allAnswered) {
+                    alert('🍀 请完成所有题目再提交哦~');
+                    return;
+                }
+
+                isSubmitted = true;
+                showResults(answers);
+                submitBtn.innerHTML = '🔄 再做一次';
+                // 滚动到结果区域
+                resultBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            });
+
+            // 重置按钮
+            resetBtn.addEventListener('click', function() {
+                resetQuiz();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // 初始化渲染
+            renderQuestions();
+        })();
+    </script>
+</body>
+</html>
